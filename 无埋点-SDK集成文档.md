@@ -18,6 +18,11 @@
 pod 'GrowingAnalytics-cdp/Autotracker'
 ```
 
+如果你是2.x版本迁移3.x版本的老用户，还需要导入
+```c
+pod 'GrowingAnalytics-cdp/Autotracker'
+```
+
 ## 2. 添加 URL Scheme
 
 URL Scheme 是您在 GrowingIO 平台创建应用时生成的该应用的唯一标识。把 URL Scheme 添加到您的项目，以便使用Mobile Debug等功能时唤醒您的应用。  
@@ -28,7 +33,7 @@ URL Scheme 是您在 GrowingIO 平台创建应用时生成的该应用的唯一�
 
 ## 3. SDK初始化配置
 
-1. 请将以下 `GrowingTracker.startWithConfiguration`加在您的`Application` 的 `application:didFinishLaunchingWithOptions:` 方法中  
+1. 导入头文件`"GrowingAutotracker.h"`请将以下 `GrowingTracker.startWithConfiguration`加在您的`AppDelegate` 的 `application:didFinishLaunchingWithOptions:` 方法中  
    代码示例:
 
 ```c
@@ -37,6 +42,16 @@ URL Scheme 是您在 GrowingIO 平台创建应用时生成的该应用的唯一�
 // YourProjectId eg:0a1b4118dd954ec3bcc69da5138bdb96
 // YourServerHost eg:http://106.75.81.105:8080
 // YourDatasourceId eg: 11223344aabbcc
+GrowingTrackConfiguration *configuration = [GrowingTrackConfiguration configurationWithProjectId:@"YourProjectId"];
+configuration.dataCollectionServerHost = @"YourProjectId";
+configuration.dataSourceId = @"YourDatasourceId";
+[GrowingAutotracker startWithConfiguration:configuration launchOptions:launchOptions];
+```
+- 如果你是2.x版本迁移3.x版本的老用户，还需要在此之前调用[Growing upgrade]，非老版本迁移用户请忽略下面内容：
+
+```c
+//导入Growing.h
+[Growing upgrade];
 GrowingTrackConfiguration *configuration = [GrowingTrackConfiguration configurationWithProjectId:@"YourProjectId"];
 configuration.dataCollectionServerHost = @"YourProjectId";
 configuration.dataSourceId = @"YourDatasourceId";
