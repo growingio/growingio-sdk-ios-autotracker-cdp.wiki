@@ -40,7 +40,7 @@ URL Scheme 是您在 GrowingIO 平台创建应用时生成的该应用的唯一�
     GrowingTrackConfiguration *configuration = [GrowingTrackConfiguration configurationWithProjectId:@"YourProjectId"];
     configuration.dataCollectionServerHost = @"YourProjectId";
     configuration.dataSourceId = @"YourDatasourceId";
-    [GrowingAutotracker startWithConfiguration:configuration launchOptions:launchOptions];
+    [GrowingTracker startWithConfiguration:configuration launchOptions:launchOptions];
 ```
 
 2. 在appDelegate.m文件中实现urlSchme跳转以及DeepLink跳转的代理方法
@@ -107,7 +107,7 @@ continueUserActivity:(NSUserActivity *)userActivity
 #### 示例
 
 ```c
-[[GrowingAutotracker sharedInstance] setDataCollectionEnabled:YES];
+[[GrowingTracker sharedInstance] setDataCollectionEnabled:YES];
 ```
 
 ### 2. 设置登录用户ID `setLoginUserId`
@@ -123,7 +123,7 @@ continueUserActivity:(NSUserActivity *)userActivity
 #### 示例
 
 ```c
-[[GrowingAutotracker sharedInstance] setLoginUserId:@"112333445"];
+[[GrowingTracker sharedInstance] setLoginUserId:@"112333445"];
 ```
 
 ### 3. 清除登录用户ID  `cleanLoginUserId`
@@ -133,7 +133,7 @@ continueUserActivity:(NSUserActivity *)userActivity
 #### 示例
 
 ```c
-[[GrowingAutotracker sharedInstance] cleanLoginUserId];
+[[GrowingTracker sharedInstance] cleanLoginUserId];
 ```
 
 ### 4. 设置用户的地理位置 `setLocation`
@@ -150,7 +150,7 @@ continueUserActivity:(NSUserActivity *)userActivity
 #### 示例
 
 ```c
-[[GrowingAutotracker sharedInstance] setLocation:39.9 longitude:116.36];
+[[GrowingTracker sharedInstance] setLocation:39.9 longitude:116.36];
 ```
 
 ### 5. 清除用户的地理位置 `cleanLocation`
@@ -160,7 +160,7 @@ continueUserActivity:(NSUserActivity *)userActivity
 #### 示例
 
 ```c
-[[GrowingAutotracker sharedInstance] cleanLocation];
+[[GrowingTracker sharedInstance] cleanLocation];
 ```
 
 ### 6. 设置自定义事件 `trackCustomEvent`
@@ -179,7 +179,7 @@ continueUserActivity:(NSUserActivity *)userActivity
 #### 示例
 
 ```java
-[[GrowingAutotracker sharedInstance] trackCustomEvent:@"resourceItemTest" itemKey:@"testkey" itemId:@"testid" withAttributes:@{@"ok":@"false"}];
+[[GrowingTracker sharedInstance] trackCustomEvent:@"resourceItemTest" itemKey:@"testkey" itemId:@"testid" withAttributes:@{@"ok":@"false"}];
 ```
 
 ### 7. 设置登录用户变量 `setLoginUserAttributes`
@@ -192,10 +192,12 @@ continueUserActivity:(NSUserActivity *)userActivity
 | :----------- | :--------------------------------- | :----------- |
 | `attributes` | `NSDictionary<NSString, NSString>` | 用户属性信息 |
 
+
+
 #### 示例
 
 ```java
-[[GrowingAutotracker sharedInstance] setLoginUserAttributes:@{@"fff":@"xxx"}];
+[[GrowingTracker sharedInstance] setLoginUserAttributes:@{@"fff":@"xxx"}];
 ```
 
 ### 8. 获取设备ID `getDeviceId`
@@ -206,5 +208,5 @@ continueUserActivity:(NSUserActivity *)userActivity
 #### 示例
 
 ```java
-[[GrowingAutotracker sharedInstance] getDeviceId];
+[[GrowingTracker sharedInstance] getDeviceId];
 ```
