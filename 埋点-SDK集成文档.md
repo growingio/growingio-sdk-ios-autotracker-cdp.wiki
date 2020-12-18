@@ -15,7 +15,7 @@
 在你的Podfile文件中添加
 
 ```c
-pod 'GrowingAnalytics-cdp'
+pod 'GrowingAnalytics-cdp/Tracker'
 ```
 
 ## 2. 添加 URL Scheme
