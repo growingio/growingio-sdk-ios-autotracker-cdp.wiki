@@ -28,7 +28,7 @@ URL Scheme 是您在 GrowingIO 平台创建应用时生成的该应用的唯一�
 
 ## 3. SDK初始化配置
 
-1. 请将以下 `GrowingTracker.startWithConfiguration`加在您的`Application` 的 `application:didFinishLaunchingWithOptions:` 方法中  
+1. 导入头文件`"GrowingTracker.h"`,请将以下 `GrowingTracker.startWithConfiguration`加在您的`AppDelegate` 的 `application:didFinishLaunchingWithOptions:` 方法中  
    代码示例:
 
 ```c
