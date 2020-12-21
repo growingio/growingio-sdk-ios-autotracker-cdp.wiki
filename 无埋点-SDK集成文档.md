@@ -18,9 +18,9 @@
 pod 'GrowingAnalytics-cdp/Autotracker'
 ```
 
-如果你是2.x版本迁移3.x版本的老用户，还需要导入
+- Ex: 如果你是2.x版本迁移3.x版本的老用户，还需要导入
 ```c
-pod 'GrowingAnalytics-cdp/Autotracker'
+pod 'GrowingAnalytics-upgrade/Autotracker-upgrade-2to3-cdp'
 ```
 
 ## 2. 添加 URL Scheme
@@ -47,7 +47,7 @@ configuration.dataCollectionServerHost = @"YourProjectId";
 configuration.dataSourceId = @"YourDatasourceId";
 [GrowingAutotracker startWithConfiguration:configuration launchOptions:launchOptions];
 ```
-- 如果你是2.x版本迁移3.x版本的老用户，还需要在此之前调用[Growing upgrade]，非老版本迁移用户请忽略下面内容：
+- Ex: 如果你是2.x版本迁移3.x版本的老用户，还需要在此之前调用[Growing upgrade]，非老版本迁移用户请忽略：
 
 ```c
 //导入Growing.h
