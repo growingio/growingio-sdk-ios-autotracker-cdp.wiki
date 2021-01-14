@@ -22,7 +22,7 @@ pod 'GrowingAnalytics-cdp/Autotracker'
 ```c
 pod 'GrowingAnalytics-upgrade/Autotracker-upgrade-2to3-cdp'
 ```
-
+> 使用GrowingAnalytics-upgrade后，不需要修改相关的埋点api，只需要修改初始化方法
 ## 2. 添加 URL Scheme
 
 URL Scheme 是您在 GrowingIO 平台创建应用时生成的该应用的唯一标识。把 URL Scheme 添加到您的项目，以便使用Mobile Debug等功能时唤醒您的应用。  
@@ -109,7 +109,6 @@ continueUserActivity:(NSUserActivity *)userActivity
 | `impressionScale`          | `float`          |    否    | `0`    | 元素曝光事件中的比例因子,范围 [0-1]                       |
 
 ## 5. 数据采集API
-
 ### 1. 数据采集开关 `dataCollectionEnabled`
 
 打开或关闭数据采集
