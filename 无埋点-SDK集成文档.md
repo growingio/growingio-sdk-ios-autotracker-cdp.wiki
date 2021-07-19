@@ -130,6 +130,24 @@ configuration.excludeEvent = (GrowingFilterEventViewClick | GrowingFilterEventVi
 configuration.excludeEvent = GrowingFilterClickChangeSubmit;
 ```
 
+### 2 设置事件中需要忽略的属性 `ignoreField`
+初始化时调用，设置事件中需要忽略的属性，发送的事件中将不再包含这些属性
+#### 参数说明
+| 参数     | 参数类型 | 说明 |
+| :-------  | :------   | :---|
+| `ignoreField` | `NSUInteger` | 事件中需要过滤的属性计算的掩码值 |
+
+#### 示例
+
+```c
+// 当前支持设置的属性定义在 `GrowingFieldsIgnore.h` 类中，包括 GrowingIgnoreFieldsNetworkState, GrowingIgnoreFieldsScreenWidth, GrowingIgnoreFieldsScreenHeight, GrowingIgnoreFieldsDeviceBrand, GrowingIgnoreFieldsDeviceModel, GrowingIgnoreFieldsDeviceType
+
+//1、设置单个属性进行忽略
+configuration.ignoreField = GrowingIgnoreFieldsNetworkState;
+//2、设置属性的组合进行忽略
+configuration.ignoreField = (GrowingIgnoreFieldsNetworkState | GrowingIgnoreFieldsScreenHeight | GrowingIgnoreFieldsScreenWidth);
+//3、此外，常量 GrowingIgnoreFieldsAll 专用于过滤当前支持忽略的所有属性，等效于设置当前支持忽略的所有属性的组合
+configuration.ignoreField = GrowingIgnoreFieldsAll;
 
 ## 5. 数据采集API
 ### 1. 数据采集开关 `dataCollectionEnabled`
