@@ -126,7 +126,7 @@ continueUserActivity:(NSUserActivity *)userActivity
 configuration.excludeEvent = GrowingFilterEventViewClick;
 //2、设置多个事件类型的组合进行过滤
 configuration.excludeEvent = (GrowingFilterEventViewClick | GrowingFilterEventViewChange | GrowingFilterEventFormSubmit);
-//3、此外，常量 EVENT_MASK_TRIGGER 专用于过滤 GrowingFilterEventViewClick、GrowingFilterEventViewChange、GrowingFilterEventFormSubmit 这三种事件，等效于设置这三种事件的组合进行过滤
+//3、此外，常量 GrowingFilterClickChangeSubmit 专用于过滤 GrowingFilterEventViewClick、GrowingFilterEventViewChange、GrowingFilterEventFormSubmit 这三种事件，等效于设置这三种事件的组合进行过滤
 configuration.excludeEvent = GrowingFilterClickChangeSubmit;
 ```
 
