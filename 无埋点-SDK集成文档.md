@@ -107,6 +107,29 @@ continueUserActivity:(NSUserActivity *)userActivity
 | `sessionInterval`          | `NSTimeInterval` |    否    | `30`   | 每次访问会话的最大时长，单位秒                            |
 | `dataCollectionEnabled`    | `BOOL`           |    否    | `YES`  | 是否采集数据                                              |
 | `impressionScale`          | `float`          |    否    | `0`    | 元素曝光事件中的比例因子,范围 [0-1]                       |
+| `excludeEvent`             | `NSUInteger`     |    否    | `0`    | 需要过滤的事件类型计算的掩码值                            |
+| `ignoreField`              | `NSUInteger`     |    否    | `0`    | 事件中需要过滤的属性计算的掩码值                           |
+
+### 1 设置需要过滤的事件类型 `excludeEvent`
+初始化时调用，设置需要过滤的事件类型，设置的事件类型将不会再发送
+#### 参数说明
+| 参数     | 参数类型 | 说明 |
+| :-------  | :------   | :---|
+| `excludeEvent` | `NSUInteger` | 需要过滤的事件类型计算得到的掩码值 |
+
+#### 示例
+
+```c
+// 当前支持设置的事件类型定义在 `GrowingEventFilter.h` 类中，包括 GrowingFilterEventVisit, GrowingFilterEventCustom, GrowingFilterEventVisitorAttributes, GrowingFilterEventLoginUserAttributes, GrowingFilterEventConversionVariables, GrowingFilterEventAppClosed, GrowingFilterEventPage, GrowingFilterEventPageAttributes, GrowingFilterEventViewClick, GrowingFilterEventViewChange, GrowingFilterEventFormSubmit, GrowingFilterEventReengage
+
+//1、设置单个事件类型进行过滤
+configuration.excludeEvent = GrowingFilterEventViewClick;
+//2、设置多个事件类型的组合进行过滤
+configuration.excludeEvent = (GrowingFilterEventViewClick | GrowingFilterEventViewChange | GrowingFilterEventFormSubmit);
+//3、此外，常量 EVENT_MASK_TRIGGER 专用于过滤 GrowingFilterEventViewClick、GrowingFilterEventViewChange、GrowingFilterEventFormSubmit 这三种事件，等效于设置这三种事件的组合进行过滤
+configuration.excludeEvent = GrowingFilterClickChangeSubmit;
+```
+
 
 ## 5. 数据采集API
 ### 1. 数据采集开关 `dataCollectionEnabled`
